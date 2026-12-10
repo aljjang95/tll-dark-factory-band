@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TLL Dark Factory on BAND — 4-Seat Coding Factory</title>
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<span class="eyebrow">Starfield Labs x BAND · Dark Factory Hackathon</span>
+<h1>TLL Dark Factory — 4-Seat Mention-Routed Factory</h1>
+<p class="sub">Autonomous BAND room where <strong>@planner</strong>, <strong>@builder</strong>, and <strong>@checker</strong> ship verified apps offline.</p>
+</div>
+<div><span class="badge ok">CLEAN CONTAINER: --network=none READY</span></div>
+</header>
+<section class="kpi-grid">
+<div class="kpi"><div class="kpi-label">Coding Seats</div><div class="kpi-val">3 + Driver</div><div class="kpi-note">Planner · Builder · Checker</div></div>
+<div class="kpi"><div class="kpi-label">Mandate Lint</div><div class="kpi-val">0 / 3 files</div><div class="kpi-note">0 paths · 0 status · 0 fields</div></div>
+<div class="kpi"><div class="kpi-label">Stages Verified</div><div class="kpi-val" id="kpiStages">3 / 3 PASS</div><div class="kpi-note">Independent Checker run</div></div>
+<div class="kpi"><div class="kpi-label">Human Steering</div><div class="kpi-val">0 events</div><div class="kpi-note">Hands-off autonomous loop</div></div>
+</section>
+<div class="grid-2">
+<section class="panel">
+<h2>1. Live BAND Room Handoff Simulator</h2>
+<p class="desc">Strict @mention routing with Stage-2 fault injection and self-repair.</p>
+<div class="controls">
+<div>
+<label for="modelSelect">Open-Weight Small Model</label>
+<select id="modelSelect">
+<option value="Qwen/Qwen2.5-Coder-7B-Instruct">Qwen2.5-Coder-7B</option>
+<option value="meta-llama/Llama-3.1-8B-Instruct">Llama-3.1-8B</option>
+<option value="deepseek-ai/DeepSeek-Coder-V2-Lite">DeepSeek-Coder-Lite</option>
+</select>
+</div>
+<div>
+<label for="faultSelect">Fault-Injection Mode</label>
+<select id="faultSelect">
+<option value="2">Inject Stage-2 Bug (Self-Heal)</option>
+<option value="0">Clean Run (0 Retries)</option>
+</select>
+</div>
+</div>
+<label for="jobInput">Room Job Prompt (Task detail lives ONLY here)</label>
+<input type="text" id="jobInput" value="Build a clean-container task ledger service with offline health endpoint." />
+<div class="btn-row">
+<button class="accent" id="runBtn">Run BAND Factory</button>
+<button class="secondary" id="exportBtn">Export Room JSON</button>
+</div>
+<div class="seats-bar">
+<div class="seat-card" id="seat-driver"><div class="seat-name">@driver</div><div class="seat-wakes" id="wake-driver">wakes: 0</div></div>
+<div class="seat-card" id="seat-planner"><div class="seat-name">@planner</div><div class="seat-wakes" id="wake-planner">wakes: 0</div></div>
+<div class="seat-card" id="seat-builder"><div class="seat-name">@builder</div><div class="seat-wakes" id="wake-builder">wakes: 0</div></div>
+<div class="seat-card" id="seat-checker"><div class="seat-name">@checker</div><div class="seat-wakes" id="wake-checker">wakes: 0</div></div>
+</div>
+<div class="room-feed" id="roomFeed"></div>
+</section>
+<section class="panel">
+<h2>2. Generic Mandate Disqualifier Linter</h2>
+<p class="desc">Checks 4 required sections and blocks task-specific disqualifiers.</p>
+<div class="btn-row">
+<button class="secondary" data-preset="planner">planner.md</button>
+<button class="secondary" data-preset="builder">builder.md</button>
+<button class="secondary" data-preset="checker">checker.md</button>
+<button class="secondary" data-preset="bad">Disqualifier Sample</button>
+</div>
+<label for="mandateBox">Seat Mandate Markdown</label>
+<textarea id="mandateBox" rows="11"></textarea>
+<div class="btn-row"><button id="lintBtn">Run check_mandate.py Rules</button></div>
+<div class="lint-out" id="lintResult"></div>
+</section>
+</div>
+</div>
+<script src="assets/linter.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
