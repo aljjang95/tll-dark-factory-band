@@ -1,0 +1,49 @@
+{
+  "schema": "band.dark_factory.room.v1",
+  "room_id": "room_dark_factory_offline_01",
+  "topology": "4-seat-mention-gated-ring",
+  "idle_polling_enabled": false,
+  "unmentioned_wakeups": 0,
+  "human_steering_events": 0,
+  "clean_container_offline": true,
+  "lease_ttl_seconds": 1200,
+  "max_iterations": 3,
+  "pass_score_threshold": 92,
+  "env_refs": {
+    "room_id": "ENV:BAND_ROOM_ID",
+    "offline_isolation": "ENV:OFFLINE_CLEAN_CONTAINER",
+    "service_port": "ENV:PORT"
+  },
+  "seats": [
+    {
+      "seat_id": "driver",
+      "role": "zero_steering_trigger",
+      "mandate_path": null,
+      "wake_on_mentions": ["@driver"],
+      "allowed_outbound_mentions": ["@planner"],
+      "mid_run_hints_allowed": false
+    },
+    {
+      "seat_id": "planner",
+      "role": "architecture_and_stage_decomposition",
+      "mandate_path": "mandates/planner.md",
+      "wake_on_mentions": ["@planner"],
+      "allowed_outbound_mentions": ["@builder"]
+    },
+    {
+      "seat_id": "builder",
+      "role": "clean_container_code_and_test_synthesis",
+      "mandate_path": "mandates/builder.md",
+      "wake_on_mentions": ["@builder"],
+      "allowed_outbound_mentions": ["@checker"]
+    },
+    {
+      "seat_id": "checker",
+      "role": "independent_gatekeeper_and_self_heal_router",
+      "mandate_path": "mandates/checker.md",
+      "wake_on_mentions": ["@checker"],
+      "allowed_outbound_mentions": ["@builder", "@planner", "@driver"]
+    }
+  ],
+  "trace_export_path": "room_export/band_room_run_trace.json"
+}

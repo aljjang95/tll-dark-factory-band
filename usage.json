@@ -1,0 +1,31 @@
+{
+  "schema": "band.dark_factory.usage.v1",
+  "room_id": "room_dark_factory_offline_01",
+  "budget_guard": {
+    "daily_hard_cap_usd": 5.00,
+    "per_run_hard_cap_usd": 0.50,
+    "circuit_breaker_enabled": true,
+    "max_consecutive_failures": 3,
+    "idle_polling_tokens": 0,
+    "outbound_egress_bytes": 0
+  },
+  "reference_run": {
+    "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "execution_mode": "OFFLINE_CLEAN_CONTAINER=1",
+    "status": "COMPLETED",
+    "stages_passed": 3,
+    "total_stages": 3,
+    "self_heal_recoveries": 1,
+    "seat_wake_counts": {
+      "driver": 2,
+      "planner": 4,
+      "builder": 4,
+      "checker": 4
+    },
+    "unmentioned_wakeups": 0,
+    "prompt_tokens": 11420,
+    "completion_tokens": 6530,
+    "total_tokens": 17950,
+    "estimated_cost_usd": 0.0718
+  }
+}
