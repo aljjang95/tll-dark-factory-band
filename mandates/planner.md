@@ -1,3 +1,6 @@
+Harness: BAND SDK
+Model: Qwen/Qwen2.5-Coder-7B-Instruct
+
 # Planner
 
 ## Owns
